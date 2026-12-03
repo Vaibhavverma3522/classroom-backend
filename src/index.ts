@@ -1,10 +1,12 @@
+
 import express from "express";
-import subjectsRouter from "./routes/subjects.js";
 import cors from "cors";
-import securityMiddleware from "./middleware/security.js";
+import subjectsRouter from "./routes/subjects.js";
+import usersRouter from "./routes/users.js";
+import classesRouter from "./routes/classes.js";
 
 const app = express();
-const PORT = 8000;
+const PORT = Number(process.env.PORT) || 8000;
 
 if (!process.env.FRONTEND_URL) {
   throw new Error("FRONTEND_URL is not set in .env file");
@@ -13,20 +15,21 @@ if (!process.env.FRONTEND_URL) {
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   }),
 );
+
 app.use(express.json());
 
-app.use(securityMiddleware);
-
 app.use("/api/subjects", subjectsRouter);
+app.use("/api/users", usersRouter);
+app.use("/api/classes", classesRouter);
 
 app.get("/", (req, res) => {
   res.send("Hello");
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server is running at Port: ${PORT}`);
 });

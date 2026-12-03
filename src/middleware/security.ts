@@ -1,3 +1,4 @@
+
 import { Request, Response, NextFunction } from "express";
 import aj from "../config/arcjet.js";
 import { ArcjetNodeRequest, slidingWindow } from "@arcjet/node";
@@ -18,18 +19,19 @@ const securityMiddleware = async (
     switch (role) {
       case "admin":
         limit = 20;
-        message = "Admin request limit exceeded (20 pre minutes)";
+        message = "Admin request limit exceeded (20 per minute).";
         break;
+
       case "teacher":
       case "student":
         limit = 10;
-        message = "User request limit exceeded (10 pre minutes)";
+        message = "User request limit exceeded (10 per minute).";
         break;
+
       default:
         limit = 5;
         message =
-          "Guest request limit exceeded (10 pre minutes).Sign up for higher limit.";
-
+          "Guest request limit exceeded (5 per minute). Sign up for a higher limit.";
         break;
     }
 
@@ -55,7 +57,7 @@ const securityMiddleware = async (
     if (decision.isDenied() && decision.reason.isBot()) {
       return res.status(403).json({
         error: "Forbidden",
-        message: "Automated request are not allowed.",
+        message: "Automated requests are not allowed.",
       });
     }
 
@@ -67,7 +69,7 @@ const securityMiddleware = async (
     }
 
     if (decision.isDenied() && decision.reason.isRateLimit()) {
-      return res.status(403).json({
+      return res.status(429).json({
         error: "Too many requests.",
         message,
       });
@@ -75,10 +77,11 @@ const securityMiddleware = async (
 
     next();
   } catch (e) {
-    console.error("Arcjet middleware error :", e);
-    res.status(500).json({
+    console.error("Arcjet middleware error:", e);
+
+    return res.status(500).json({
       error: "Internal error",
-      message: "Somthing went wrong with security middleware",
+      message: "Something went wrong with security middleware.",
     });
   }
 };
