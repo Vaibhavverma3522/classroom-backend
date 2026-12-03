@@ -3,51 +3,33 @@
   "version": "9",
   "dialect": "postgres",
   "id": "e69577e5-0a6f-4b0e-8249-85693f8d7960",
-  "prevIds": [
-    "4258c916-eae0-491f-84a1-fa559bab145a"
-  ],
+  "prevIds": ["4258c916-eae0-491f-84a1-fa559bab145a"],
   "footprints": [
     {
       "statementType": "create_enum",
-      "statementTarget": [
-        "enum",
-        "public",
-        "class_status"
-      ],
+      "statementTarget": ["enum", "public", "class_status"],
       "writes": [
         "s|enum|public.class_status",
         "n|enum|public.class_status",
         "e|enum|public.class_status",
         "n|type|public.class_status"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_enum",
-      "statementTarget": [
-        "enum",
-        "public",
-        "role"
-      ],
+      "statementTarget": ["enum", "public", "role"],
       "writes": [
         "s|enum|public.role",
         "n|enum|public.role",
         "e|enum|public.role",
         "n|type|public.role"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "classes"
-      ],
+      "statementTarget": ["table", "public", "classes"],
       "writes": [
         "s|tbl|public.classes",
         "n|tbl|public.classes",
@@ -57,18 +39,11 @@
         "n|rel|public.classes_pkey",
         "n|rel|public.classes_invite_code_key"
       ],
-      "reads": [
-        "n|sch|public",
-        "n|enum|public.class_status"
-      ]
+      "reads": ["n|sch|public", "n|enum|public.class_status"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "enrollments"
-      ],
+      "statementTarget": ["table", "public", "enrollments"],
       "writes": [
         "s|tbl|public.enrollments",
         "n|tbl|public.enrollments",
@@ -78,17 +53,11 @@
         "n|rel|public.enrollments_pkey",
         "n|rel|public.enrollments_student_id_class_id_unique"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "account"
-      ],
+      "statementTarget": ["table", "public", "account"],
       "writes": [
         "s|tbl|public.account",
         "n|tbl|public.account",
@@ -97,17 +66,11 @@
         "n|type|public.account",
         "n|rel|public.account_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "session"
-      ],
+      "statementTarget": ["table", "public", "session"],
       "writes": [
         "s|tbl|public.session",
         "n|tbl|public.session",
@@ -117,17 +80,11 @@
         "n|rel|public.session_pkey",
         "n|rel|public.session_token_key"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "user"
-      ],
+      "statementTarget": ["table", "public", "user"],
       "writes": [
         "s|tbl|public.user",
         "n|tbl|public.user",
@@ -137,18 +94,11 @@
         "n|rel|public.user_pkey",
         "n|rel|public.user_email_key"
       ],
-      "reads": [
-        "n|sch|public",
-        "n|enum|public.role"
-      ]
+      "reads": ["n|sch|public", "n|enum|public.role"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "verification"
-      ],
+      "statementTarget": ["table", "public", "verification"],
       "writes": [
         "s|tbl|public.verification",
         "n|tbl|public.verification",
@@ -157,9 +107,7 @@
         "n|type|public.verification",
         "n|rel|public.verification_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_index",
@@ -243,12 +191,7 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "account",
-        "account_user_id_idx"
-      ],
+      "statementTarget": ["index", "public", "account", "account_user_id_idx"],
       "writes": [
         "s|idx|public.account_user_id_idx",
         "n|idx|public.account_user_id_idx",
@@ -263,12 +206,7 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "session",
-        "session_user_id_idx"
-      ],
+      "statementTarget": ["index", "public", "session", "session_user_id_idx"],
       "writes": [
         "s|idx|public.session_user_id_idx",
         "n|idx|public.session_user_id_idx",
@@ -303,11 +241,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "classes"
-      ],
+      "statementTarget": ["table", "public", "classes"],
       "writes": [
         "s|fk|public.classes.classes_subject_id_subjects_id_fkey",
         "n|fk|public.classes.classes_subject_id_subjects_id_fkey",
@@ -326,11 +260,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "classes"
-      ],
+      "statementTarget": ["table", "public", "classes"],
       "writes": [
         "s|fk|public.classes.classes_teacher_id_user_id_fkey",
         "n|fk|public.classes.classes_teacher_id_user_id_fkey",
@@ -349,11 +279,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "enrollments"
-      ],
+      "statementTarget": ["table", "public", "enrollments"],
       "writes": [
         "s|fk|public.enrollments.enrollments_student_id_user_id_fkey",
         "n|fk|public.enrollments.enrollments_student_id_user_id_fkey",
@@ -372,11 +298,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "enrollments"
-      ],
+      "statementTarget": ["table", "public", "enrollments"],
       "writes": [
         "s|fk|public.enrollments.enrollments_class_id_classes_id_fkey",
         "n|fk|public.enrollments.enrollments_class_id_classes_id_fkey",
@@ -395,11 +317,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "account"
-      ],
+      "statementTarget": ["table", "public", "account"],
       "writes": [
         "s|fk|public.account.account_user_id_user_id_fkey",
         "n|fk|public.account.account_user_id_user_id_fkey",
@@ -418,11 +336,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "session"
-      ],
+      "statementTarget": ["table", "public", "session"],
       "writes": [
         "s|fk|public.session.session_user_id_user_id_fkey",
         "n|fk|public.session.session_user_id_user_id_fkey",
@@ -500,11 +414,7 @@
       "row": {
         "schema": "public",
         "name": "class_status",
-        "values": [
-          "active",
-          "inactive",
-          "archived"
-        ],
+        "values": ["active", "inactive", "archived"],
         "entityType": "enums"
       }
     },
@@ -513,11 +423,7 @@
       "row": {
         "schema": "public",
         "name": "role",
-        "values": [
-          "student",
-          "teacher",
-          "admin"
-        ],
+        "values": ["student", "teacher", "admin"],
         "entityType": "enums"
       }
     },
@@ -1521,14 +1427,10 @@
         "table": "classes",
         "name": "classes_subject_id_subjects_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "subject_id"
-        ],
+        "columns": ["subject_id"],
         "schemaTo": "public",
         "tableTo": "subjects",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -1541,14 +1443,10 @@
         "table": "classes",
         "name": "classes_teacher_id_user_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "teacher_id"
-        ],
+        "columns": ["teacher_id"],
         "schemaTo": "public",
         "tableTo": "user",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "RESTRICT",
         "entityType": "fks"
@@ -1561,14 +1459,10 @@
         "table": "enrollments",
         "name": "enrollments_student_id_user_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "student_id"
-        ],
+        "columns": ["student_id"],
         "schemaTo": "public",
         "tableTo": "user",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -1581,14 +1475,10 @@
         "table": "enrollments",
         "name": "enrollments_class_id_classes_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "class_id"
-        ],
+        "columns": ["class_id"],
         "schemaTo": "public",
         "tableTo": "classes",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -1601,14 +1491,10 @@
         "table": "account",
         "name": "account_user_id_user_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "user_id"
-        ],
+        "columns": ["user_id"],
         "schemaTo": "public",
         "tableTo": "user",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -1621,14 +1507,10 @@
         "table": "session",
         "name": "session_user_id_user_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "user_id"
-        ],
+        "columns": ["user_id"],
         "schemaTo": "public",
         "tableTo": "user",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -1640,10 +1522,7 @@
         "schema": "public",
         "table": "enrollments",
         "name": "enrollments_pkey",
-        "columns": [
-          "student_id",
-          "class_id"
-        ],
+        "columns": ["student_id", "class_id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -1654,9 +1533,7 @@
         "schema": "public",
         "table": "classes",
         "name": "classes_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -1667,9 +1544,7 @@
         "schema": "public",
         "table": "account",
         "name": "account_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -1680,9 +1555,7 @@
         "schema": "public",
         "table": "session",
         "name": "session_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -1693,9 +1566,7 @@
         "schema": "public",
         "table": "user",
         "name": "user_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -1706,9 +1577,7 @@
         "schema": "public",
         "table": "verification",
         "name": "verification_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -1720,10 +1589,7 @@
         "table": "enrollments",
         "name": "enrollments_student_id_class_id_unique",
         "nameExplicit": true,
-        "columns": [
-          "student_id",
-          "class_id"
-        ],
+        "columns": ["student_id", "class_id"],
         "nullsNotDistinct": false,
         "entityType": "uniques"
       }
@@ -1735,9 +1601,7 @@
         "table": "classes",
         "name": "classes_invite_code_key",
         "nameExplicit": false,
-        "columns": [
-          "invite_code"
-        ],
+        "columns": ["invite_code"],
         "nullsNotDistinct": false,
         "entityType": "uniques"
       }
@@ -1749,9 +1613,7 @@
         "table": "session",
         "name": "session_token_key",
         "nameExplicit": false,
-        "columns": [
-          "token"
-        ],
+        "columns": ["token"],
         "nullsNotDistinct": false,
         "entityType": "uniques"
       }
@@ -1763,9 +1625,7 @@
         "table": "user",
         "name": "user_email_key",
         "nameExplicit": false,
-        "columns": [
-          "email"
-        ],
+        "columns": ["email"],
         "nullsNotDistinct": false,
         "entityType": "uniques"
       }

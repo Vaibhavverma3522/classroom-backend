@@ -3,17 +3,11 @@
   "version": "9",
   "dialect": "postgres",
   "id": "4258c916-eae0-491f-84a1-fa559bab145a",
-  "prevIds": [
-    "07f3de7c-4e27-4c53-b43e-d32e27bd1dec"
-  ],
+  "prevIds": ["07f3de7c-4e27-4c53-b43e-d32e27bd1dec"],
   "footprints": [
     {
       "statementType": "drop_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "subjects"
-      ],
+      "statementTarget": ["table", "public", "subjects"],
       "writes": [
         "s|fk|public.subjects.subjects_id_departments_id_fkey",
         "n|fk|public.subjects.subjects_id_departments_id_fkey",
@@ -28,32 +22,19 @@
     },
     {
       "statementType": "alter_pk",
-      "statementTarget": [
-        "table",
-        "public",
-        "subjects"
-      ],
-      "writes": [
-        "s|pk|public.subjects"
-      ],
+      "statementTarget": ["table", "public", "subjects"],
+      "writes": ["s|pk|public.subjects"],
       "reads": [
         "n|tbl|public.subjects",
         "n|sch|public",
         "n|col|public.subjects.id"
       ],
-      "sharedWrites": [
-        "e|uniqueness|public.subjects.department_id"
-      ],
+      "sharedWrites": ["e|uniqueness|public.subjects.department_id"],
       "sqlHash": "769b8a6bdd2ffb21"
     },
     {
       "statementType": "alter_column",
-      "statementTarget": [
-        "column",
-        "public",
-        "subjects",
-        "department_id"
-      ],
+      "statementTarget": ["column", "public", "subjects", "department_id"],
       "writes": [
         "s|colprop|public.subjects.department_id.identity",
         "s|colprop|public.subjects.department_id.default",
@@ -67,12 +48,7 @@
     },
     {
       "statementType": "alter_column",
-      "statementTarget": [
-        "column",
-        "public",
-        "subjects",
-        "id"
-      ],
+      "statementTarget": ["column", "public", "subjects", "id"],
       "writes": [
         "s|colprop|public.subjects.id.identity",
         "s|colprop|public.subjects.id.default",
@@ -86,11 +62,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "subjects"
-      ],
+      "statementTarget": ["table", "public", "subjects"],
       "writes": [
         "s|fk|public.subjects.subjects_department_id_departments_id_fkey",
         "n|fk|public.subjects.subjects_department_id_departments_id_fkey",
@@ -116,14 +88,10 @@
         "table": "subjects",
         "name": "subjects_department_id_departments_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "department_id"
-        ],
+        "columns": ["department_id"],
         "schemaTo": "public",
         "tableTo": "departments",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "RESTRICT",
         "entityType": "fks"
@@ -160,9 +128,7 @@
       "op": "alter",
       "key": "pks\u0000[\"public\",\"subjects\",\"subjects_pkey\"]",
       "set": {
-        "columns": [
-          "id"
-        ]
+        "columns": ["id"]
       }
     }
   ]
