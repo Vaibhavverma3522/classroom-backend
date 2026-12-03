@@ -27,7 +27,9 @@ app.use("/api/users", usersRouter);
 app.use("/api/classes", classesRouter);
 
 app.get("/", (req, res) => {
-  res.send("Hello");
+  res.json({
+    message: "Hello",
+  });
 });
 
 app.listen(PORT, "0.0.0.0", () => {
